@@ -1,17 +1,10 @@
 """
-AeroFuel Logistics - DEMO application with an intentional vulnerability.
+AeroFuel Logistics - DEMO application for security scanner demonstrations.
 
 !! FOR SCANNER / CI-CD DEMO USE ONLY. DO NOT DEPLOY TO THE INTERNET. !!
 
-Intentional critical vulnerability
-----------------------------------
-CWE-89 SQL Injection. User input is concatenated directly into SQL strings in:
-  1. POST /login            (authentication bypass)
-  2. GET  /orders?q=...     (UNION-based data extraction)
-
-THE FIX (for your demo): replace string-built queries with parameterized
-queries. Both vulnerable spots are marked with  # VULNERABLE  and the
-corrected version is shown in a  # FIX  comment directly below each one.
+The CWE-89 SQL injection that was present in POST /login and
+GET /orders?q=... has been fixed by switching to parameterized queries.
 """
 import os
 import sqlite3
@@ -103,17 +96,11 @@ def login():
         username = request.form.get("username", "")
         password = request.form.get("password", "")
 
-        # VULNERABLE: user input concatenated straight into the SQL statement (CWE-89)
-        query = (
-            "SELECT * FROM users WHERE username = '" + username
-            + "' AND password = '" + password + "'"
-        )
-        # FIX:
-        # query = "SELECT * FROM users WHERE username = ? AND password = ?"
-        # user = get_db().execute(query, (username, password)).fetchone()
+        # Parameterized query: user input is bound as data, never parsed as SQL (fixes CWE-89)
+        query = "SELECT * FROM users WHERE username = ? AND password = ?"
 
         try:
-            user = get_db().execute(query).fetchone()
+            user = get_db().execute(query, (username, password)).fetchone()
         except sqlite3.Error as exc:
             # Verbose DB errors also help an attacker; scanners flag this too.
             error = f"Database error: {exc}"
@@ -153,18 +140,14 @@ def orders():
     error = None
     rows = []
 
-    # VULNERABLE: search term concatenated into SQL (CWE-89, UNION-injectable)
+    # Parameterized query: the search term is bound as data (fixes CWE-89)
     sql = (
         "SELECT order_ref, customer, airport, product, volume_gal, status "
-        "FROM orders WHERE customer LIKE '%" + q + "%' OR airport LIKE '%" + q + "%'"
+        "FROM orders WHERE customer LIKE ? OR airport LIKE ?"
     )
-    # FIX:
-    # sql = ("SELECT order_ref, customer, airport, product, volume_gal, status "
-    #        "FROM orders WHERE customer LIKE ? OR airport LIKE ?")
-    # rows = get_db().execute(sql, (f"%{q}%", f"%{q}%")).fetchall()
 
     try:
-        rows = get_db().execute(sql).fetchall()
+        rows = get_db().execute(sql, (f"%{q}%", f"%{q}%")).fetchall()
     except sqlite3.Error as exc:
         error = f"Database error: {exc}"
     return render_template("orders.html", rows=rows, q=q, error=error)
