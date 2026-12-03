@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Orders | AeroFuel Logistics{% endblock %}
+{% block content %}
+<div class="portal-head">
+  <div class="container">
+    <h1>Fuel orders</h1>
+    <p>{% if q %}Results for "{{ q }}"{% else %}All orders{% endif %}</p>
+  </div>
+</div>
+<div class="container" style="padding-top:28px;padding-bottom:70px">
+  <form class="search" method="get" action="{{ url_for('orders') }}">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search customer or airport">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <table class="data">
+    <thead><tr><th>Order</th><th>Customer</th><th>Airport</th><th>Product</th><th>Volume (gal)</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><b>{{ r[0] }}</b></td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4] }}</td>
+        <td><span class="pill {% if r[5]=='Delivered' %}ok{% elif r[5]=='Scheduled' %}warn{% endif %}">{{ r[5] }}</span></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No orders found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

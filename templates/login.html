@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Customer Login | AeroFuel Logistics{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-side">
+    <div class="eyebrow">Customer Portal</div>
+    <h1>Welcome back.</h1>
+    <p>Sign in to track fuel orders, review deliveries and manage your accounts across the AeroFuel network.</p>
+  </div>
+  <div class="auth-form">
+    <form class="auth-box" method="post" action="{{ url_for('login') }}">
+      <h2>Sign in</h2>
+      <p class="sub">Use your AeroFuel portal credentials.</p>
+      {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password">
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AeroFuel Logistics{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="demo-banner">DEMO APPLICATION &mdash; contains an intentional vulnerability for security scanner testing. Fictional company. Do not expose publicly.</div>
+  <div class="utility">
+    <div class="container">
+      <a href="#">Global Offices</a><a href="#">Careers</a><a href="#">News</a><a href="#">Contact</a>
+    </div>
+  </div>
+  <header class="site">
+    <div class="container">
+      <a class="brand" href="{{ url_for('index') }}">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#0a1f44"/>
+          <path d="M20 6c5 5 8 9.5 8 14a8 8 0 0 1-16 0c0-4.500 3-9 8-14z" fill="#f26b21"/>
+          <path d="M6 24c8-3 20-3 28 0-8 1.500-20 1.500-28 0z" fill="#1e9bd7"/>
+        </svg>
+        <span>AEROFUEL<small>LOGISTICS</small></span>
+      </a>
+      <nav class="main">
+        <a href="#">Products</a>
+        <a href="#">Services</a>
+        <a href="#">Sustainability</a>
+        <a href="#">About</a>
+        {% if current_user %}
+          <a href="{{ url_for('portal') }}">Portal</a>
+          <a class="btn btn-primary" href="{{ url_for('logout') }}">Sign out</a>
+        {% else %}
+          <a class="btn btn-primary" href="{{ url_for('login') }}">Customer Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="site">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h4>AeroFuel Logistics</h4>
+          <p>Fictional aviation fuel supplier used for application security demonstrations.</p>
+        </div>
+        <div><h4>Solutions</h4><a href="#">Into-plane fueling</a><a href="#">Bulk supply</a><a href="#">Sustainable aviation fuel</a></div>
+        <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Newsroom</a></div>
+        <div><h4>Support</h4><a href="#">Contact</a><a href="#">Customer portal</a><a href="#">Safety</a></div>
+      </div>
+      <div class="legal">&copy; 2026 AeroFuel Logistics (fictional). Demo app &mdash; not affiliated with any real company.</div>
+    </div>
+  </footer>
+</body>
+</html>

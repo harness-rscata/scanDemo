@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Global Aviation Fuel Solutions</div>
+    <h1>Fueling every mile of your journey.</h1>
+    <p>Reliable supply, into-plane service and sustainable aviation fuel at more than 6,000 airports worldwide.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="{{ url_for('login') }}">Access Customer Portal</a>
+      <a class="btn btn-ghost" href="#services">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="container">
+    <div class="cell"><b>6,000+</b><span>Airport locations</span></div>
+    <div class="cell"><b>190</b><span>Countries served</span></div>
+    <div class="cell"><b>24/7</b><span>Dispatch desk</span></div>
+    <div class="cell"><b>30%</b><span>SAF blend available</span></div>
+  </div>
+</div>
+
+<section class="block" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>One partner from refinery to wingtip</h2>
+      <p>Integrated supply, logistics and fueling services for airlines, charter operators and cargo carriers.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg></div>
+        <h3>Into-plane fueling</h3>
+        <p>Safe, on-time fueling at major hubs and regional airfields with real-time order tracking.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18M5 5l14 14"/></svg></div>
+        <h3>Supply &amp; logistics</h3>
+        <p>Bulk procurement, pipeline and barge scheduling, and inventory management across regions.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19z"/></svg></div>
+        <h3>Sustainable aviation fuel</h3>
+        <p>Certified SAF blends and book-and-claim programs to cut lifecycle emissions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container split">
+    <div>
+      <div class="eyebrow">Customer Portal</div>
+      <h2 style="font-size:34px;color:var(--navy);margin:8px 0 12px">Manage orders in one place</h2>
+      <ul>
+        <li>Search and track fuel orders by customer or airport</li>
+        <li>View delivery status and volumes in real time</li>
+        <li>Download invoices and compliance documents</li>
+      </ul>
+      <a class="btn btn-outline" href="{{ url_for('login') }}">Sign in</a>
+    </div>
+    <div class="panel">
+      <h3>Dispatch desk, 24/7</h3>
+      <p>Our operations team coordinates deliveries around the clock so your aircraft never wait on fuel.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Portal | AeroFuel Logistics{% endblock %}
+{% block content %}
+<div class="portal-head">
+  <div class="container">
+    <h1>Welcome, {{ current_user.name }}</h1>
+    <p>Role: {{ current_user.role }}</p>
+  </div>
+</div>
+<div class="container">
+  <div class="tiles">
+    <div class="tile"><b>{{ stats.open }}</b><span>Open orders</span></div>
+    <div class="tile"><b>{{ "{:,}".format(stats.gallons) }}</b><span>Total gallons</span></div>
+    <div class="tile"><b>{{ stats.airports }}</b><span>Airports served</span></div>
+  </div>
+  <h2 style="color:var(--navy)">Fuel orders</h2>
+  <p class="muted">Search by customer name or airport code.</p>
+  <form class="search" method="get" action="{{ url_for('orders') }}">
+    <input type="text" name="q" placeholder="e.g. Meridian or KMIA">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  <p><a href="{{ url_for('orders') }}">View all orders &rarr;</a></p>
+</div>
+<div style="height:60px"></div>
+{% endblock %}
