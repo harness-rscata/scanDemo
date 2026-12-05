@@ -1,4 +1,4 @@
-# AeroFuel Logistics – vulnerable demo app
+# AeroFuel Logistics – vulnerable demo application
 
 A small Flask + SQLite web app with a fictional aviation-fuel brand (not any real company).
 It contains **one intentional critical vulnerability class** so you can demo a scanner finding it,
